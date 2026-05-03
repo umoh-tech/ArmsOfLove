@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arms of Love – Extending Love. Changing Lives.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  /* ─── RESET & BASE ─────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream:    #faf7f2;
+    --warm:     #f5ede0;
+    --gold:     #c8973a;
+    --gold-lt:  #e8b96a;
+    --navy:     #1a2b4a;
+    --navy-lt:  #2d4470;
+    --rust:     #c0522a;
+    --rust-lt:  #e07045;
+    --text:     #2c2c2c;
+    --muted:    #7a7264;
+    --white:    #ffffff;
+    --shadow:   0 4px 32px rgba(26,43,74,.10);
+    --radius:   16px;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans:  'DM Sans', sans-serif;
+    --transition: .35s cubic-bezier(.4,0,.2,1);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  section { padding: 90px 0; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  /* ─── UTILITY ───────────────────────────────────────────── */
+  .badge {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .badge::before { content: '— '; }
+  .badge::after  { content: ' —'; }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  .section-sub {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-family: var(--font-sans);
+    font-size: .92rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    letter-spacing: .02em;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--white);
+    box-shadow: 0 6px 24px rgba(200,151,58,.30);
+  }
+  .btn-primary:hover {
+    background: #b5832c;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(200,151,58,.40);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,.60);
+  }
+  .btn-outline:hover {
+    background: rgba(255,255,255,.12);
+    border-color: var(--white);
+  }
+  .btn-navy {
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 6px 24px rgba(26,43,74,.20);
+  }
+  .btn-navy:hover {
+    background: var(--navy-lt);
+    transform: translateY(-2px);
+  }
+  .btn-rust {
+    background: var(--rust);
+    color: var(--white);
+    box-shadow: 0 6px 24px rgba(192,82,42,.25);
+  }
+  .btn-rust:hover {
+    background: var(--rust-lt);
+    transform: translateY(-2px);
+  }
+
+  /* ─── PAGES (SPA routing) ───────────────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── NAV ───────────────────────────────────────────────── */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 24px;
+    transition: background var(--transition), box-shadow var(--transition);
+  }
+  #navbar.scrolled {
+    background: rgba(250,247,242,.96);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 2px 24px rgba(26,43,74,.10);
+  }
+  .nav-inner {
+    max-width: 1160px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-serif); font-size: 1.4rem; font-weight: 700;
+    color: var(--navy);
+  }
+  .nav-logo .logo-icon {
+    width: 38px; height: 38px; background: var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: white; font-size: .9rem;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .nav-links a {
+    font-size: .9rem; font-weight: 500; padding: 8px 14px;
+    border-radius: 50px; color: var(--navy);
+    transition: var(--transition);
+  }
+  .nav-links a:hover, .nav-links a.active-link {
+    background: var(--warm); color: var(--gold);
+  }
+  .nav-links .btn-donate-nav {
+    background: var(--gold); color: white;
+    padding: 10px 22px; border-radius: 50px;
+    font-weight: 600; font-size: .87rem;
+    box-shadow: 0 4px 16px rgba(200,151,58,.30);
+  }
+  .nav-links .btn-donate-nav:hover {
+    background: #b5832c; transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(200,151,58,.40);
+  }
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer;
+    padding: 6px; background: none; border: none;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--navy); border-radius: 2px; transition: var(--transition);
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+  .mobile-menu {
+    display: none; position: fixed; top: 72px; left: 0; right: 0;
+    background: rgba(250,247,242,.98); backdrop-filter: blur(20px);
+    padding: 20px 24px 30px; z-index: 999;
+    box-shadow: 0 10px 40px rgba(26,43,74,.12);
+    border-top: 1px solid rgba(200,151,58,.15);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; padding: 14px 0; border-bottom: 1px solid rgba(26,43,74,.06);
+    font-weight: 500; color: var(--navy);
+  }
+  .mobile-menu a:last-child { border: none; margin-top: 14px; }
+  .mobile-menu .btn-donate-mobile {
+    display: block; text-align: center; background: var(--gold);
+    color: white; padding: 14px; border-radius: 50px; font-weight: 600;
+  }
+
+  /* ─── HERO ──────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(26,43,74,.82) 0%, rgba(26,43,74,.60) 60%, rgba(200,151,58,.35) 100%),
+      url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+    background: linear-gradient(to top, var(--cream), transparent);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(200,151,58,.25); border: 1px solid rgba(200,151,58,.50);
+    color: var(--gold-lt); padding: 6px 18px; border-radius: 50px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp .7s both;
+  }
+  .hero h1 {
+    font-family: var(--font-serif); font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700; color: white; line-height: 1.08; margin-bottom: 24px;
+    animation: fadeUp .7s .15s both;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-lt); }
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.15rem); color: rgba(255,255,255,.85);
+    line-height: 1.8; margin-bottom: 40px; animation: fadeUp .7s .3s both;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: fadeUp .7s .45s both; }
+  .hero-scroll {
+    position: absolute; bottom: 130px; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,.6); font-size: .75rem; letter-spacing: .1em;
+    text-transform: uppercase; z-index: 2; animation: bounce 2s infinite;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .hero-scroll i { font-size: 1.1rem; }
+
+  /* ─── ABOUT PREVIEW ─────────────────────────────────────── */
+  .about-preview {
+    background: var(--white);
+  }
+  .about-preview-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-wrap img {
+    border-radius: 20px; width: 100%; object-fit: cover; height: 420px;
+    box-shadow: var(--shadow);
+  }
+  .about-img-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); color: white;
+    padding: 22px 28px; border-radius: 16px;
+    text-align: center; box-shadow: 0 8px 32px rgba(200,151,58,.35);
+  }
+  .about-img-badge strong {
+    display: block; font-family: var(--font-serif);
+    font-size: 2.2rem; font-weight: 700; line-height: 1;
+  }
+  .about-img-badge span { font-size: .78rem; font-weight: 600; opacity: .85; }
+
+  /* ─── PROGRAMS ──────────────────────────────────────────── */
+  .programs { background: var(--cream); }
+  .programs-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .prog-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 36px 28px; box-shadow: var(--shadow);
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .prog-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: var(--transition);
+  }
+  .prog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(26,43,74,.14); }
+  .prog-card:hover::before { transform: scaleX(1); }
+  .prog-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    background: var(--warm); color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 20px;
+  }
+  .prog-card h3 {
+    font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600;
+    color: var(--navy); margin-bottom: 10px;
+  }
+  .prog-card p { font-size: .92rem; color: var(--muted); line-height: 1.75; }
+
+  /* ─── IMPACT STATS ──────────────────────────────────────── */
+  .impact {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  .impact::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: rgba(200,151,58,.08);
+  }
+  .impact .section-title { color: white; }
+  .impact .section-sub { color: rgba(255,255,255,.65); }
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 40px; margin-top: 60px;
+  }
+  .stat-item { text-align: center; position: relative; z-index: 1; }
+  .stat-num {
+    font-family: var(--font-serif); font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700; color: var(--gold-lt); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label { font-size: .88rem; color: rgba(255,255,255,.65); font-weight: 500; letter-spacing: .04em; }
+
+  /* ─── CTA BANNER ────────────────────────────────────────── */
+  .cta-banner {
+    background:
+      linear-gradient(120deg, rgba(192,82,42,.90) 0%, rgba(200,151,58,.85) 100%),
+      url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1200&q=70') center/cover;
+    padding: 90px 24px;
+    text-align: center;
+  }
+  .cta-banner h2 {
+    font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.5rem);
+    color: white; margin-bottom: 16px; line-height: 1.2;
+  }
+  .cta-banner p { color: rgba(255,255,255,.85); font-size: 1.05rem; margin-bottom: 36px; }
+
+  /* ─── ABOUT PAGE ────────────────────────────────────────── */
+  .page-hero {
+    background: var(--navy);
+    padding: 160px 24px 80px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+    background: var(--cream);
+    clip-path: ellipse(60% 100% at 50% 100%);
+  }
+  .page-hero h1 {
+    font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: white; font-weight: 700; margin-bottom: 16px;
+  }
+  .page-hero p { color: rgba(255,255,255,.70); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+  .page-hero .gold-line {
+    width: 60px; height: 3px; background: var(--gold); margin: 18px auto 0;
+    border-radius: 2px;
+  }
+  .story-section { background: var(--cream); }
+  .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .story-img { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+  .story-img img { width: 100%; height: 480px; object-fit: cover; }
+  .mvv-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px;
+  }
+  .mvv-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 36px 28px; box-shadow: var(--shadow); text-align: center;
+  }
+  .mvv-card i { font-size: 1.8rem; color: var(--gold); margin-bottom: 16px; }
+  .mvv-card h3 {
+    font-family: var(--font-serif); font-size: 1.35rem; color: var(--navy); margin-bottom: 10px;
+  }
+  .mvv-card p { font-size: .92rem; color: var(--muted); line-height: 1.75; }
+  .values-section { background: var(--navy); }
+  .values-section .section-title { color: white; }
+  .values-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px; margin-top: 56px;
+  }
+  .value-card {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.10);
+    border-radius: var(--radius); padding: 32px 24px;
+    transition: var(--transition);
+  }
+  .value-card:hover { background: rgba(200,151,58,.12); border-color: rgba(200,151,58,.30); transform: translateY(-4px); }
+  .value-card i { font-size: 1.5rem; color: var(--gold-lt); margin-bottom: 14px; }
+  .value-card h3 { font-family: var(--font-serif); font-size: 1.2rem; color: white; margin-bottom: 8px; }
+  .value-card p { font-size: .88rem; color: rgba(255,255,255,.55); line-height: 1.7; }
+
+  /* ─── PROGRAMS PAGE ─────────────────────────────────────── */
+  .prog-detail-section { background: var(--cream); }
+  .prog-detail {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    margin-bottom: 80px;
+  }
+  .prog-detail:last-child { margin-bottom: 0; }
+  .prog-detail.reverse { direction: rtl; }
+  .prog-detail.reverse > * { direction: ltr; }
+  .prog-detail-img { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+  .prog-detail-img img { width: 100%; height: 320px; object-fit: cover; }
+  .prog-detail-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--gold); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 20px;
+  }
+  .prog-detail h2 { font-family: var(--font-serif); font-size: 2rem; color: var(--navy); margin-bottom: 14px; }
+  .prog-detail p { color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+
+  /* ─── GET INVOLVED ──────────────────────────────────────── */
+  .involve-section { background: var(--cream); }
+  .involve-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+  .involve-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 44px 32px; box-shadow: var(--shadow); text-align: center;
+    transition: var(--transition);
+  }
+  .involve-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(26,43,74,.14); }
+  .involve-card i { font-size: 2.2rem; color: var(--gold); margin-bottom: 20px; }
+  .involve-card h3 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy); margin-bottom: 12px; }
+  .involve-card p { font-size: .92rem; color: var(--muted); line-height: 1.75; margin-bottom: 24px; }
+
+  /* ─── DONATE PAGE ───────────────────────────────────────── */
+  .donate-section { background: var(--cream); }
+  .donate-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .donate-tiers { display: flex; flex-direction: column; gap: 16px; margin: 30px 0; }
+  .donate-tier {
+    display: flex; align-items: center; gap: 18px;
+    background: var(--white); border-radius: 14px;
+    padding: 20px 24px; border: 2px solid transparent;
+    cursor: pointer; transition: var(--transition);
+  }
+  .donate-tier:hover, .donate-tier.selected {
+    border-color: var(--gold);
+    box-shadow: 0 4px 24px rgba(200,151,58,.15);
+  }
+  .tier-amount {
+    font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700;
+    color: var(--gold); min-width: 90px;
+  }
+  .tier-desc { font-size: .9rem; color: var(--muted); }
+  .donate-form-wrap {
+    background: var(--white); border-radius: 20px;
+    padding: 40px 36px; box-shadow: var(--shadow);
+  }
+  .donate-form-wrap h3 { font-family: var(--font-serif); font-size: 1.6rem; color: var(--navy); margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--navy); margin-bottom: 7px; letter-spacing: .04em; text-transform: uppercase; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 13px 16px;
+    border: 2px solid rgba(26,43,74,.10); border-radius: 10px;
+    font-family: var(--font-sans); font-size: .95rem; color: var(--text);
+    background: var(--cream); transition: var(--transition);
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold); background: white;
+    box-shadow: 0 0 0 4px rgba(200,151,58,.10);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* ─── CONTACT PAGE ──────────────────────────────────────── */
+  .contact-section { background: var(--cream); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 28px; padding-top: 10px; }
+  .contact-item { display: flex; gap: 18px; align-items: flex-start; }
+  .contact-item-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--warm); color: var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .contact-item h4 { font-family: var(--font-serif); font-size: 1.05rem; color: var(--navy); margin-bottom: 4px; }
+  .contact-item p { font-size: .9rem; color: var(--muted); }
+  .contact-form-wrap {
+    background: var(--white); border-radius: 20px;
+    padding: 44px 40px; box-shadow: var(--shadow);
+  }
+  .contact-form-wrap h3 { font-family: var(--font-serif); font-size: 1.6rem; color: var(--navy); margin-bottom: 28px; }
+
+  /* ─── BLOG PAGE ─────────────────────────────────────────── */
+  .blog-section { background: var(--cream); }
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+  .blog-card {
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); transition: var(--transition);
+  }
+  .blog-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(26,43,74,.14); }
+  .blog-img { height: 220px; overflow: hidden; }
+  .blog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .blog-card:hover .blog-img img { transform: scale(1.05); }
+  .blog-body { padding: 28px 24px; }
+  .blog-tag {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .blog-body h3 {
+    font-family: var(--font-serif); font-size: 1.25rem; color: var(--navy);
+    line-height: 1.35; margin-bottom: 12px;
+  }
+  .blog-body p { font-size: .88rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+  .blog-meta { display: flex; align-items: center; gap: 14px; font-size: .8rem; color: var(--muted); }
+  .blog-meta i { color: var(--gold); }
+
+  /* ─── FOOTER ────────────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    padding: 72px 24px 32px;
+    color: rgba(255,255,255,.65);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
+    padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.10);
+    margin-bottom: 32px;
+  }
+  .footer-brand .nav-logo { color: white; margin-bottom: 14px; }
+  .footer-brand p { font-size: .88rem; line-height: 1.75; margin-bottom: 20px; }
+  .social-links { display: flex; gap: 10px; }
+  .social-link {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,.65); font-size: .85rem;
+    transition: var(--transition);
+  }
+  .social-link:hover { background: var(--gold); border-color: var(--gold); color: white; }
+  .footer-col h4 {
+    font-family: var(--font-sans); font-size: .8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .12em;
+    color: var(--gold-lt); margin-bottom: 18px;
+  }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a {
+    font-size: .88rem; color: rgba(255,255,255,.55);
+    transition: var(--transition);
+  }
+  .footer-col ul a:hover { color: var(--gold-lt); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; font-size: .82rem;
+  }
+  .footer-bottom a { color: var(--gold-lt); }
+
+  /* ─── ANIMATIONS ────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(36px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ─── TOAST ─────────────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+    background: var(--navy); color: white;
+    padding: 16px 24px; border-radius: 14px;
+    font-size: .92rem; box-shadow: 0 8px 32px rgba(26,43,74,.25);
+    display: flex; align-items: center; gap: 12px;
+    transform: translateY(100px); opacity: 0; transition: var(--transition);
+    max-width: 360px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast i { color: var(--gold); font-size: 1.1rem; }
+
+  /* ─── RESPONSIVE ────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-preview-inner,
+    .story-inner,
+    .prog-detail,
+    .prog-detail.reverse,
+    .donate-inner,
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; direction: ltr; }
+    .prog-detail.reverse > * { direction: ltr; }
+    .mvv-grid { grid-template-columns: 1fr; }
+    .involve-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .about-img-badge { bottom: -12px; right: -8px; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 64px 0; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon"><i class="fas fa-heart"></i></div>
+      Arms of Love
+    </a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')" class="active-link" id="nav-home">Home</a>
+      <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+      <a href="#" onclick="showPage('programs')" id="nav-programs">Programs</a>
+      <a href="#" onclick="showPage('involve')" id="nav-involve">Get Involved</a>
+      <a href="#" onclick="showPage('blog')" id="nav-blog">Stories</a>
+      <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+      <a href="#" onclick="showPage('donate')" class="btn-donate-nav"><i class="fas fa-heart"></i> Donate</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="showPage('home');closeMenu()">Home</a>
+  <a href="#" onclick="showPage('about');closeMenu()">About</a>
+  <a href="#" onclick="showPage('programs');closeMenu()">Programs</a>
+  <a href="#" onclick="showPage('involve');closeMenu()">Get Involved</a>
+  <a href="#" onclick="showPage('blog');closeMenu()">Stories</a>
+  <a href="#" onclick="showPage('contact');closeMenu()">Contact</a>
+  <a href="#" onclick="showPage('donate');closeMenu()" class="btn-donate-mobile"><i class="fas fa-heart"></i> Donate Now</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  HOME PAGE                                                -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-eyebrow"><i class="fas fa-heart"></i> &nbsp;Lagos, Nigeria</span>
+      <h1>Extending <em>Love.</em><br>Changing Lives.</h1>
+      <p>At Arms of Love, we reach out to the vulnerable with compassion, support, and practical help—because everyone deserves to be seen, valued, and cared for.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showPage('donate')"><i class="fas fa-heart"></i> Donate Now</button>
+        <button class="btn btn-outline" onclick="showPage('involve')">Get Involved</button>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW -->
+  <section class="about-preview">
+    <div class="container">
+      <div class="about-preview-inner">
+        <div class="about-img-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=80" alt="Children smiling"/>
+          <div class="about-img-badge">
+            <strong>10+</strong>
+            <span>Years of Impact</span>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <span class="badge">Our Story</span>
+          <h2 class="section-title">A Movement Born from Compassion</h2>
+          <p class="section-sub">Arms of Love was founded with a simple mission: to show compassion in action. What began as a small effort to help a few individuals has grown into a movement dedicated to transforming lives and communities across Lagos and beyond.</p>
+          <p style="color:var(--muted);font-size:.93rem;margin-top:16px;line-height:1.8;">We believe that love is not just a feeling—it's a choice we make every day to show up for those who need us most. Through feeding programs, education, healthcare, and community care, we are rewriting stories of struggle into stories of hope.</p>
+          <div style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;">
+            <button class="btn btn-navy" onclick="showPage('about')">Our Full Story</button>
+            <button class="btn btn-outline" style="color:var(--navy);border-color:var(--navy);" onclick="showPage('programs')">Our Programs</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="programs">
+    <div class="container">
+      <div style="text-align:center;max-width:580px;margin:0 auto;" class="reveal">
+        <span class="badge">What We Do</span>
+        <h2 class="section-title">Reaching Every Corner<br>of the Community</h2>
+        <p class="section-sub" style="margin:0 auto;">Four pillars of service that bring hope, healing, and wholeness to those who need it most.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="prog-card reveal reveal-delay-1">
+          <div class="prog-icon"><i class="fas fa-utensils"></i></div>
+          <h3>Feeding Programs</h3>
+          <p>We provide hot, nutritious meals to thousands of vulnerable individuals and families across Lagos, ensuring no one goes to bed hungry.</p>
+        </div>
+        <div class="prog-card reveal reveal-delay-2">
+          <div class="prog-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Education Support</h3>
+          <p>From school supplies to scholarships, we open doors of opportunity for children who would otherwise be left behind in the classroom.</p>
+        </div>
+        <div class="prog-card reveal reveal-delay-3">
+          <div class="prog-icon"><i class="fas fa-stethoscope"></i></div>
+          <h3>Healthcare Outreach</h3>
+          <p>Our medical missions bring essential healthcare services directly to underserved communities, because good health is a right, not a privilege.</p>
+        </div>
+        <div class="prog-card reveal reveal-delay-4">
+          <div class="prog-icon"><i class="fas fa-hands-holding-heart"></i></div>
+          <h3>Community Care</h3>
+          <p>We walk alongside individuals in crisis—offering counseling, relief materials, and the kind of deep, human care that restores dignity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT STATS -->
+  <section class="impact">
+    <div class="container" style="text-align:center;">
+      <span class="badge" style="color:var(--gold-lt);">Our Impact</span>
+      <h2 class="section-title reveal">Numbers That Tell<br>a Story of Love</h2>
+      <p class="section-sub reveal" style="margin:0 auto;color:rgba(255,255,255,.60);">Every number represents a life touched, a family helped, a future changed.</p>
+      <div class="stats-grid">
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-num">5,000+</div>
+          <div class="stat-label">Meals Provided</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-num">300+</div>
+          <div class="stat-label">Children Supported</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Outreach Programs</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-4">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Partner Communities</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner reveal">
+    <h2>"You can be someone's<br>miracle today."</h2>
+    <p>Your kindness, however small, can change the course of a life.<br>Join us in spreading love where it's needed most.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="showPage('donate')" style="background:white;color:var(--rust);"><i class="fas fa-heart"></i> Give Now</button>
+      <button class="btn btn-outline" onclick="showPage('involve')">Become a Volunteer</button>
+    </div>
+  </div>
+
+</div><!-- /home page -->
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  ABOUT PAGE                                               -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <span class="badge" style="color:var(--gold-lt);background:rgba(200,151,58,.15);padding:5px 16px;border-radius:50px;">About Us</span>
+    <h1>Who We Are</h1>
+    <p>A people-first organization committed to showing compassion in action, one life at a time.</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <section class="story-section">
+    <div class="container">
+      <div class="story-inner">
+        <div class="story-img reveal">
+          <img src="https://images.unsplash.com/photo-1578357078586-491adf1aa5ba?w=800&q=80" alt="Team helping community"/>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <span class="badge">Our Story</span>
+          <h2 class="section-title">From a Small Act<br>to a Big Movement</h2>
+          <p style="color:var(--muted);line-height:1.85;margin-bottom:16px;">Arms of Love was founded with a simple mission: to show compassion in action. What began as a small effort to help a few individuals in Lagos has grown into a movement dedicated to transforming lives and communities across Nigeria.</p>
+          <p style="color:var(--muted);line-height:1.85;margin-bottom:16px;">Our founders believed deeply that love is not merely an emotion—it is a decision, repeated daily, to choose the welfare of others. This conviction drives every meal we serve, every child we educate, and every patient we care for.</p>
+          <p style="color:var(--muted);line-height:1.85;">Today, Arms of Love stands as a testament to what happens when ordinary people commit to extraordinary compassion. We are not a perfect organization, but we are a passionate one—and we press on because the need is great.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--white);padding:90px 0;">
+    <div class="container">
+      <div style="text-align:center;" class="reveal">
+        <span class="badge">Our Foundation</span>
+        <h2 class="section-title">Mission, Vision & Purpose</h2>
+      </div>
+      <div class="mvv-grid">
+        <div class="mvv-card reveal reveal-delay-1">
+          <i class="fas fa-bullseye"></i>
+          <h3>Mission</h3>
+          <p>To uplift and support vulnerable individuals and communities through acts of love, service, and sustainable development—meeting physical, emotional, and social needs with dignity.</p>
+        </div>
+        <div class="mvv-card reveal reveal-delay-2">
+          <i class="fas fa-eye"></i>
+          <h3>Vision</h3>
+          <p>A world where no one is forgotten, and everyone has access to care, opportunity, and hope—a Nigeria where love is the foundation of every community.</p>
+        </div>
+        <div class="mvv-card reveal reveal-delay-3">
+          <i class="fas fa-star"></i>
+          <h3>Purpose</h3>
+          <p>We exist to bridge the gap between abundance and need—mobilizing resources, people, and love to reach the most vulnerable in our society.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="container">
+      <div style="text-align:center;" class="reveal">
+        <span class="badge" style="color:var(--gold-lt);">What Drives Us</span>
+        <h2 class="section-title">Our Core Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal reveal-delay-1">
+          <i class="fas fa-heart"></i>
+          <h3>Compassion</h3>
+          <p>We approach every person and every situation with genuine empathy and care, seeing the humanity in all people.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-2">
+          <i class="fas fa-shield-heart"></i>
+          <h3>Integrity</h3>
+          <p>We operate with transparency and honesty—our donors, partners, and beneficiaries can always trust us completely.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-3">
+          <i class="fas fa-hands"></i>
+          <h3>Service</h3>
+          <p>We lead by serving. Every team member, volunteer, and partner is motivated not by recognition but by love in action.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-4">
+          <i class="fas fa-chart-line"></i>
+          <h3>Impact</h3>
+          <p>We measure success by lives changed—not by numbers alone, but by the depth of transformation in every community we touch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  PROGRAMS PAGE                                            -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-programs" class="page">
+  <div class="page-hero">
+    <span class="badge" style="color:var(--gold-lt);background:rgba(200,151,58,.15);padding:5px 16px;border-radius:50px;">Programs</span>
+    <h1>What We Do</h1>
+    <p>Four pillars of service, one heartbeat of love. Here's how we're making a difference.</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <section class="prog-detail-section">
+    <div class="container">
+
+      <div class="prog-detail">
+        <div class="prog-detail-img reveal">
+          <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=800&q=80" alt="Feeding Outreach"/>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="prog-detail-icon"><i class="fas fa-utensils"></i></div>
+          <span class="badge">Program 01</span>
+          <h2>Feeding Outreach</h2>
+          <p>Hunger is one of the most immediate and solvable problems in our communities. Our Feeding Outreach program provides thousands of hot, nutritious meals each month to individuals and families experiencing food insecurity in Lagos.</p>
+          <p>We partner with local vendors, churches, and community leaders to organize regular feeding drives that reach the most vulnerable—children, the elderly, and those living on the streets.</p>
+          <button class="btn btn-navy" onclick="showPage('donate')"><i class="fas fa-heart"></i> Support This Program</button>
+        </div>
+      </div>
+
+      <div class="prog-detail reverse">
+        <div class="prog-detail-img reveal">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Education Support"/>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="prog-detail-icon"><i class="fas fa-graduation-cap"></i></div>
+          <span class="badge">Program 02</span>
+          <h2>Education Support</h2>
+          <p>Every child deserves a quality education, regardless of their family's financial situation. Our Education Support program provides school fees, uniforms, books, and learning materials to hundreds of children who would otherwise be forced out of school.</p>
+          <p>We also run after-school tutoring programs and mentorship initiatives that go beyond the classroom to build character and confidence in the next generation.</p>
+          <button class="btn btn-navy" onclick="showPage('donate')"><i class="fas fa-heart"></i> Support This Program</button>
+        </div>
+      </div>
+
+      <div class="prog-detail">
+        <div class="prog-detail-img reveal">
+          <img src="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?w=800&q=80" alt="Healthcare Initiatives"/>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="prog-detail-icon"><i class="fas fa-stethoscope"></i></div>
+          <span class="badge">Program 03</span>
+          <h2>Healthcare Initiatives</h2>
+          <p>Many Nigerians cannot afford basic healthcare. Our Healthcare Outreach program organizes free medical missions that bring doctors, nurses, and medical supplies directly to underserved communities.</p>
+          <p>Services include general checkups, blood pressure and diabetes screenings, eye care, maternal health support, and the distribution of essential medications at no cost.</p>
+          <button class="btn btn-navy" onclick="showPage('donate')"><i class="fas fa-heart"></i> Support This Program</button>
+        </div>
+      </div>
+
+      <div class="prog-detail reverse">
+        <div class="prog-detail-img reveal">
+          <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800&q=80" alt="Emergency Relief"/>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="prog-detail-icon"><i class="fas fa-hands-holding-heart"></i></div>
+          <span class="badge">Program 04</span>
+          <h2>Emergency Relief</h2>
+          <p>When disaster strikes—flooding, displacement, economic crisis—Arms of Love is one of the first responders on the ground. Our Emergency Relief program deploys rapid support to affected families, including food parcels, clothing, hygiene kits, and temporary shelter assistance.</p>
+          <p>We believe that in moments of crisis, the presence of love and practical help can mean the difference between despair and hope.</p>
+          <button class="btn btn-navy" onclick="showPage('donate')"><i class="fas fa-heart"></i> Support This Program</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  GET INVOLVED PAGE                                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-involve" class="page">
+  <div class="page-hero">
+    <span class="badge" style="color:var(--gold-lt);background:rgba(200,151,58,.15);padding:5px 16px;border-radius:50px;">Get Involved</span>
+    <h1>Join the Movement</h1>
+    <p>There's a place for you in this story. Whether you give time, money, or expertise—your contribution matters deeply.</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <section class="involve-section">
+    <div class="container">
+      <div style="text-align:center;" class="reveal">
+        <span class="badge">How You Can Help</span>
+        <h2 class="section-title">Three Ways to Make<br>a Difference</h2>
+      </div>
+      <div class="involve-grid">
+        <div class="involve-card reveal reveal-delay-1">
+          <i class="fas fa-person-walking"></i>
+          <h3>Volunteer</h3>
+          <p>Join our team of passionate volunteers who show up on the ground to distribute meals, organize events, mentor children, and bring real human connection to those who need it most. No experience needed—just a willing heart.</p>
+          <button class="btn btn-navy" onclick="showToast('Thank you for your interest! We will reach out shortly.')">Become a Volunteer</button>
+        </div>
+        <div class="involve-card reveal reveal-delay-2">
+          <i class="fas fa-hand-holding-heart"></i>
+          <h3>Donate</h3>
+          <p>Your financial gift, however large or small, fuels every meal we serve, every school fee we pay, and every medical mission we organize. Give once or set up a recurring gift to become a sustained partner in change.</p>
+          <button class="btn btn-primary" onclick="showPage('donate')"><i class="fas fa-heart"></i> Give Now</button>
+        </div>
+        <div class="involve-card reveal reveal-delay-3">
+          <i class="fas fa-handshake"></i>
+          <h3>Partner With Us</h3>
+          <p>Are you a business, church, school, or organization looking to create meaningful social impact? Partner with Arms of Love to co-fund programs, mobilize volunteers, or co-host outreach events in your community.</p>
+          <button class="btn btn-rust" onclick="showPage('contact')">Contact Us</button>
+        </div>
+      </div>
+
+      <!-- Motivational CTA -->
+      <div style="text-align:center;margin-top:80px;padding:60px 40px;background:var(--navy);border-radius:24px;" class="reveal">
+        <i class="fas fa-heart" style="font-size:2.5rem;color:var(--gold-lt);margin-bottom:20px;display:block;"></i>
+        <h2 style="font-family:var(--font-serif);font-size:clamp(1.8rem,4vw,3rem);color:white;margin-bottom:16px;">"The world needs more people<br>who choose love on purpose."</h2>
+        <p style="color:rgba(255,255,255,.65);max-width:520px;margin:0 auto 32px;font-size:1.05rem;">You don't need a cape to be a hero. You need a heart that's willing to say yes when someone else's need calls.</p>
+        <button class="btn btn-primary" onclick="showPage('donate')" style="font-size:1rem;padding:16px 36px;"><i class="fas fa-heart"></i> Be Someone's Miracle Today</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  DONATE PAGE                                              -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-donate" class="page">
+  <div class="page-hero" style="background:linear-gradient(160deg,var(--rust) 0%,var(--navy) 100%);">
+    <i class="fas fa-heart" style="font-size:2.5rem;color:var(--gold-lt);margin-bottom:16px;display:block;"></i>
+    <h1>Give Hope Today</h1>
+    <p>Your generosity is the fuel that powers our mission. Every naira you give goes directly to someone who needs it most.</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <section class="donate-section">
+    <div class="container">
+      <div class="donate-inner">
+        <div class="reveal">
+          <span class="badge">Your Gift Matters</span>
+          <h2 class="section-title">Choose Your<br>Level of Impact</h2>
+          <p style="color:var(--muted);line-height:1.8;margin-bottom:28px;">Every donation, no matter the size, makes a real, tangible difference in the life of someone in need. Here's what your giving can do:</p>
+          <div class="donate-tiers" id="donate-tiers">
+            <div class="donate-tier selected" onclick="selectTier(this,'5000')">
+              <div class="tier-amount">₦5,000</div>
+              <div>
+                <strong style="color:var(--navy);font-size:.95rem;">Feeds a Family</strong>
+                <div class="tier-desc">Provides a week's worth of nutritious meals for an entire family in need.</div>
+              </div>
+            </div>
+            <div class="donate-tier" onclick="selectTier(this,'20000')">
+              <div class="tier-amount">₦20,000</div>
+              <div>
+                <strong style="color:var(--navy);font-size:.95rem;">Supports a Child's Education</strong>
+                <div class="tier-desc">Covers school fees, books, and supplies for one child for a term.</div>
+              </div>
+            </div>
+            <div class="donate-tier" onclick="selectTier(this,'50000')">
+              <div class="tier-amount">₦50,000</div>
+              <div>
+                <strong style="color:var(--navy);font-size:.95rem;">Funds an Outreach Program</strong>
+                <div class="tier-desc">Sponsors a full community outreach event—feeding, healthcare, and more.</div>
+              </div>
+            </div>
+            <div class="donate-tier" onclick="selectTier(this,'other')">
+              <div class="tier-amount" style="font-size:1.2rem;color:var(--muted);">Custom</div>
+              <div>
+                <strong style="color:var(--navy);font-size:.95rem;">Give Any Amount</strong>
+                <div class="tier-desc">Every naira counts. Enter your own amount below and make your mark.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="donate-form-wrap">
+            <h3><i class="fas fa-heart" style="color:var(--rust);margin-right:8px;"></i> Make Your Donation</h3>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="donate-name" placeholder="Your name"/>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="donate-email" placeholder="your@email.com"/>
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="donate-phone" placeholder="+234 ..."/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Donation Amount (₦)</label>
+              <input type="number" id="donate-amount" placeholder="e.g. 5000" min="100"/>
+            </div>
+            <div class="form-group">
+              <label>Donate Towards</label>
+              <select id="donate-cause">
+                <option>General Fund – Where Needed Most</option>
+                <option>Feeding Programs</option>
+                <option>Education Support</option>
+                <option>Healthcare Outreach</option>
+                <option>Emergency Relief</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Payment Method</label>
+              <select id="donate-payment">
+                <option>Bank Transfer</option>
+                <option>Paystack</option>
+                <option>Flutterwave</option>
+                <option>Card Payment</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message (Optional)</label>
+              <textarea id="donate-message" placeholder="Share what moves your heart to give..."></textarea>
+            </div>
+            <button class="btn btn-rust" style="width:100%;justify-content:center;padding:16px;font-size:1rem;" onclick="submitDonate()">
+              <i class="fas fa-heart"></i> Complete Donation
+            </button>
+            <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6;">
+              <i class="fas fa-lock"></i> &nbsp;Your information is safe and secure. Arms of Love is a registered non-profit organization.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  CONTACT PAGE                                             -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <span class="badge" style="color:var(--gold-lt);background:rgba(200,151,58,.15);padding:5px 16px;border-radius:50px;">Contact</span>
+    <h1>Let's Talk</h1>
+    <p>Have a question, an idea, or a desire to partner? We'd love to hear from you. Reach out—we're always here.</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="reveal">
+          <span class="badge">Reach Us</span>
+          <h2 class="section-title">We're Just a<br>Message Away</h2>
+          <p style="color:var(--muted);margin-bottom:40px;line-height:1.8;">Whether you want to volunteer, donate, partner, or simply learn more about our work—our team is ready and willing to connect with you.</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4>Email Us</h4>
+                <p>info@armsoflove.org</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <h4>Call Us</h4>
+                <p>+234 801 234 5678</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-location-dot"></i></div>
+              <div>
+                <h4>Visit Us</h4>
+                <p>Lagos, Nigeria</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <h4>Office Hours</h4>
+                <p>Monday – Friday: 9am – 5pm WAT</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <div class="contact-form-wrap">
+            <h3>Send Us a Message</h3>
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="contact-name" placeholder="Full name"/>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="contact-email" placeholder="your@email.com"/>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="contact-subject" placeholder="How can we help?"/>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="contact-message" placeholder="Tell us what's on your heart..." style="min-height:140px;"></textarea>
+            </div>
+            <button class="btn btn-navy" style="width:100%;justify-content:center;padding:16px;font-size:1rem;" onclick="submitContact()">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  BLOG PAGE                                                -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div id="page-blog" class="page">
+  <div class="page-hero">
+    <span class="badge" style="color:var(--gold-lt);background:rgba(200,151,58,.15);padding:5px 16px;border-radius:50px;">Stories</span>
+    <h1>Real Stories.<br>Real Change.</h1>
+    <p>Every story we tell is a life that was touched. Read how love is reshaping communities across Lagos.</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <section class="blog-section">
+    <div class="container">
+      <div style="text-align:center;" class="reveal">
+        <span class="badge">From the Field</span>
+        <h2 class="section-title">Stories That Inspire</h2>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card reveal reveal-delay-1">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&q=80" alt="Story 1"/>
+          </div>
+          <div class="blog-body">
+            <div class="blog-tag"><i class="fas fa-circle" style="font-size:.5rem;margin-right:4px;"></i> Community Impact</div>
+            <h3>A Day That Changed Everything</h3>
+            <p>When our team arrived in the community that Tuesday morning, we didn't know we were about to witness one of the most moving moments in our ministry's history...</p>
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar"></i> March 12, 2025</span>
+              <span><i class="fas fa-clock"></i> 4 min read</span>
+            </div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-2">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600&q=80" alt="Story 2"/>
+          </div>
+          <div class="blog-body">
+            <div class="blog-tag"><i class="fas fa-circle" style="font-size:.5rem;margin-right:4px;"></i> Personal Story</div>
+            <h3>From Struggle to Hope</h3>
+            <p>Chiamaka was 11 years old when she was pulled out of school. Her father had lost his job, and school fees were no longer possible. That was the year Arms of Love found her family...</p>
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar"></i> February 4, 2025</span>
+              <span><i class="fas fa-clock"></i> 5 min read</span>
+            </div>
+          </div>
+        </div>
+        <div class="blog-card reveal reveal-delay-3">
+          <div class="blog-img">
+            <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=600&q=80" alt="Story 3"/>
+          </div>
+          <div class="blog-body">
+            <div class="blog-tag"><i class="fas fa-circle" style="font-size:.5rem;margin-right:4px;"></i> Donor Impact</div>
+            <h3>How Your Donations Made a Difference</h3>
+            <p>Last December, thanks to the generosity of over 200 donors, Arms of Love was able to run its largest outreach yet—feeding 1,200 people and providing free medical care to 340 families...</p>
+            <div class="blog-meta">
+              <span><i class="fas fa-calendar"></i> January 20, 2025</span>
+              <span><i class="fas fa-clock"></i> 6 min read</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:60px;" class="reveal">
+        <p style="color:var(--muted);margin-bottom:20px;">Have a story of how Arms of Love impacted you or someone you know?</p>
+        <button class="btn btn-navy" onclick="showPage('contact')">Share Your Story <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  FOOTER                                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon"><i class="fas fa-heart"></i></div>
+          Arms of Love
+        </div>
+        <p>Extending love and changing lives across Lagos and Nigeria. We believe no one should be forgotten—and we're proving it, one act of compassion at a time.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('programs')">Our Programs</a></li>
+          <li><a href="#" onclick="showPage('involve')">Get Involved</a></li>
+          <li><a href="#" onclick="showPage('blog')">Stories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('programs')">Feeding Outreach</a></li>
+          <li><a href="#" onclick="showPage('programs')">Education Support</a></li>
+          <li><a href="#" onclick="showPage('programs')">Healthcare</a></li>
+          <li><a href="#" onclick="showPage('programs')">Emergency Relief</a></li>
+          <li><a href="#" onclick="showPage('programs')">Community Care</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@armsoflove.org"><i class="fas fa-envelope" style="margin-right:6px;color:var(--gold);"></i>info@armsoflove.org</a></li>
+          <li><a href="tel:+2348012345678"><i class="fas fa-phone" style="margin-right:6px;color:var(--gold);"></i>+234 801 234 5678</a></li>
+          <li><a href="#"><i class="fas fa-location-dot" style="margin-right:6px;color:var(--gold);"></i>Lagos, Nigeria</a></li>
+        </ul>
+        <div style="margin-top:24px;">
+          <button class="btn btn-primary" onclick="showPage('donate')" style="padding:12px 22px;font-size:.88rem;">
+            <i class="fas fa-heart"></i> Donate Now
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Arms of Love. All rights reserved. Registered non-profit, Nigeria.</span>
+      <span>Made with <i class="fas fa-heart" style="color:var(--rust);"></i> in Lagos</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-heart"></i>
+  <span id="toast-msg">Thank you!</span>
+</div>
+
+<!-- ─── JAVASCRIPT ──────────────────────────────────────────── -->
+<script>
+  // ── PAGE ROUTING ──────────────────────────────────────────
+  const pages = ['home','about','programs','involve','donate','contact','blog'];
+  function showPage(id) {
+    pages.forEach(p => {
+      document.getElementById('page-'+p).classList.remove('active');
+      const navEl = document.getElementById('nav-'+p);
+      if (navEl) navEl.classList.remove('active-link');
+    });
+    document.getElementById('page-'+id).classList.add('active');
+    const navEl = document.getElementById('nav-'+id);
+    if (navEl) navEl.classList.add('active-link');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(observeReveals, 100);
+  }
+
+  // ── NAVBAR SCROLL ─────────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ── HAMBURGER MENU ────────────────────────────────────────
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  // ── SCROLL REVEAL ─────────────────────────────────────────
+  function observeReveals() {
+    const els = document.querySelectorAll('.page.active .reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+  }
+  document.addEventListener('DOMContentLoaded', observeReveals);
+  setTimeout(observeReveals, 200);
+
+  // ── DONATE TIER SELECT ────────────────────────────────────
+  function selectTier(el, amount) {
+    document.querySelectorAll('.donate-tier').forEach(t => t.classList.remove('selected'));
+    el.classList.add('selected');
+    const input = document.getElementById('donate-amount');
+    if (input) input.value = amount === 'other' ? '' : amount;
+  }
+
+  // ── FORM SUBMISSIONS (UI only) ────────────────────────────
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg || 'Thank you!';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+  function submitDonate() {
+    const name   = document.getElementById('donate-name').value.trim();
+    const amount = document.getElementById('donate-amount').value;
+    if (!name || !amount) {
+      showToast('Please fill in your name and donation amount.');
+      return;
+    }
+    showToast(`Thank you, ${name}! Your donation of ₦${Number(amount).toLocaleString()} means the world to us. 💛`);
+  }
+  function submitContact() {
+    const name = document.getElementById('contact-name').value.trim();
+    const email = document.getElementById('contact-email').value.trim();
+    const msg = document.getElementById('contact-message').value.trim();
+    if (!name || !email || !msg) { showToast('Please complete all fields.'); return; }
+    showToast(`Message received, ${name}! We'll reply to ${email} shortly. 🙏`);
+    document.getElementById('contact-name').value = '';
+    document.getElementById('contact-email').value = '';
+    document.getElementById('contact-subject').value = '';
+    document.getElementById('contact-message').value = '';
+  }
+</script>
+</body>
+</html>
